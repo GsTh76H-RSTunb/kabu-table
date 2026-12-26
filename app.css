@@ -1,0 +1,97 @@
+/* 株テーブル(PWA)の画面。部品(カード・マトリクスのマス・詳細)の見た目は、データと一緒に届く base-css(オフライン版と同じ) */
+:root{color-scheme:light dark;--bg:#f6f7f9;--fg:#1d2430;--line:rgba(128,128,128,.28);--acc:#3b82c4}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--fg:#e6e8eb}}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+.btn{font:inherit;font-size:.78rem;font-weight:700;padding:.32rem .65rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{font-size:.7rem;padding:.22rem .55rem}
+/* 鍵 */
+.lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem}
+.lockbox{width:min(360px,100%);padding:1.2rem;border-radius:16px;border:1px solid var(--line);background:rgba(128,128,128,.07)}
+.lockt{font-size:1.2rem;font-weight:800}.locks{font-size:.85rem;opacity:.7;margin:.3rem 0 .8rem}
+.lockbox input[type=password]{width:100%;box-sizing:border-box;font-size:1rem;padding:.6rem .7rem;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit}
+.rem{display:block;font-size:.82rem;margin:.6rem 0}
+.lockbox button{width:100%;font-size:1rem;font-weight:800;padding:.6rem;border-radius:10px;border:0;background:var(--acc);color:#fff}
+.lockmsg{font-size:.8rem;margin-top:.6rem;color:#e08a1e;min-height:1.2em}
+/* 上の帯 */
+.hd{flex:0 0 auto;padding:calc(env(safe-area-inset-top) + .4rem) .8rem .3rem;border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}.ttl{font-size:1rem}
+.meta{font-size:.68rem;opacity:.6;flex:1;min-width:10rem}
+.tabs,.ctl{display:flex;gap:.35rem;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:.35rem 0 .1rem;align-items:center;scrollbar-width:none}
+.tabs::-webkit-scrollbar,.ctl::-webkit-scrollbar{display:none}
+.tabs .btn{font-size:.8rem}
+.ctl input[type=search]{flex:0 0 13rem;font-size:.85rem;padding:.32rem .6rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit}
+.ctl select{font:inherit;font-size:.78rem;padding:.3rem .4rem;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;max-width:15rem}
+.seg{display:inline-flex;gap:.2rem;flex:0 0 auto}
+.cntt{font-size:.72rem;opacity:.65;white-space:nowrap}
+.fsum2{font-size:.7rem;display:flex;gap:.3rem;flex-wrap:wrap;padding:.15rem 0 0}
+.fsum2 span{padding:.05rem .45rem;border-radius:999px;background:rgba(59,130,196,.15);color:var(--acc);font-weight:700}
+/* 本体(ここだけがスクロールする) */
+.scr{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:.4rem .8rem calc(env(safe-area-inset-bottom) + 3rem);position:relative}
+.pin{position:sticky;left:0;max-width:calc(100vw - 1.6rem)}
+/* マトリクス */
+.mxw{display:inline-block;min-width:100%;border:1px solid var(--line);border-radius:10px}
+.mrh,.mr{display:grid}
+.mrh{position:sticky;top:-.4rem;z-index:3;background:var(--bg);font-size:.62rem;font-weight:700;border-bottom:1px solid var(--line)}
+.mrh>span{padding:.35rem .25rem;text-align:center;opacity:.7}
+.mrh>span:first-child{position:sticky;left:0;background:var(--bg);text-align:left;padding-left:.4rem;z-index:4}
+.mr{border-top:1px solid rgba(128,128,128,.14);cursor:pointer}
+.mr:active{background:rgba(59,130,196,.12)}
+.mgh{position:sticky;left:0;font-size:.76rem;font-weight:800;padding:.4rem .5rem .15rem;border-top:1px solid var(--line);max-width:calc(100vw - 1.8rem)}
+.mgh span,.cgh span{font-weight:400;font-size:.68rem;opacity:.6;margin-left:.4rem}
+.mr .c{display:flex;align-items:center;justify-content:center;font-size:.72rem;padding:.32rem .2rem;margin:1px;border-radius:4px;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden}
+.mr .c.nm{position:sticky;left:0;z-index:1;justify-content:flex-start;flex-wrap:wrap;gap:0 .25rem;background:var(--bg);font-size:.74rem;line-height:1.25;margin:0;border-radius:0;padding-left:.4rem;border-right:1px solid var(--line)}
+.mr .c.nm i{font-style:normal;font-size:.6rem;opacity:.55;width:100%}
+/* カード */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--cw,290px),100%),1fr));gap:.6rem}
+.cgrid>.cd{cursor:pointer;min-width:0}
+.cgrid>.cd>div{height:100%}
+.cgrid.s{--cw:165px;gap:.4rem}.cgrid.s>.cd{zoom:.72}
+.cgrid.l{--cw:420px}.cgrid.l>.cd{zoom:1.15}
+.cgh{grid-column:1/-1;font-weight:800;font-size:.9rem;margin:.4rem 0 -.1rem;border-bottom:1px solid var(--line);padding-bottom:.15rem}
+.more2{text-align:center;font-size:.75rem;opacity:.6;padding:1rem}
+.empty{padding:2rem 0;text-align:center;opacity:.6;font-size:.85rem}
+/* 下から出る画面(詳細・絞り込み) */
+.sheet{position:fixed;inset:0;z-index:20}
+.sheetbg{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheetbox{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top) + 2.5rem);background:var(--bg);border-radius:16px 16px 0 0;display:flex;flex-direction:column;max-width:1100px;margin:0 auto}
+.sheeth{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .9rem;border-bottom:1px solid var(--line)}
+.sheetb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:.6rem .9rem calc(env(safe-area-inset-bottom) + 2rem)}
+.sheetb .dt{border:0;background:none;padding:0}
+.fg{margin:.2rem 0 .7rem}.fgl{font-size:.78rem;font-weight:800;margin-bottom:.25rem}
+.fgo{display:flex;flex-wrap:wrap;gap:.3rem}
+.fgo .btn{font-size:.74rem;font-weight:600}
+.fgo .btn i{font-style:normal;opacity:.6;margin-left:.15rem}
+
+/* 結論(買える/待つ/様子見/見送り/保有中)の枠。2026-11-28 */
+.mr .c.vdc{flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.15;padding-left:.35rem}
+.mr .c.vdc b{font-size:.74rem}
+.mr .c.vdc small{font-size:.58rem;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.vdr{font-size:.68rem;font-weight:700;margin:-.05rem 0 .15rem;text-align:right}
+
+/* 目的別のビュー 2026-11-28 */
+.views{display:flex;gap:.3rem;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:.15rem 0 .25rem;align-items:center;scrollbar-width:none}
+.views::-webkit-scrollbar{display:none}
+.views .btn{white-space:nowrap;font-size:.74rem;padding:.25rem .6rem}
+.views .vlab{font-size:.66rem;opacity:.55;white-space:nowrap;margin-right:.1rem}
+
+/* 外出先からの追加(2026-12-01) */
+.sheeta{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;padding:.35rem .9rem;border-bottom:1px solid var(--line);font-size:.78rem}
+.sheeta:empty{display:none}
+.sheeta .lab{opacity:.65;margin-right:.2rem}
+.sheeta select{font:inherit;font-size:.78rem;padding:.25rem .4rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 1.2rem);transform:translateX(-50%);z-index:40;background:#2b3240;color:#fff;padding:.55rem .9rem;border-radius:12px;font-size:.85rem;box-shadow:0 4px 18px rgba(0,0,0,.35);max-width:90vw}
+.obl{border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;margin:.35rem 0;font-size:.85rem}
+.obl small{opacity:.65}
+.ibf input{font:inherit;font-size:1rem;padding:.4rem .6rem;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;width:8rem}
+/* 銘柄の詳細(オンプレ版の写し)をスマホで見やすく(2026-12-01): 区画は幅いっぱい、カードは2列に */
+#sheetb .ccols>.ccol{flex-grow:1!important}
+@media (max-width:760px){
+  #sheetb .ccols{gap:.4rem}
+  #sheetb .ssg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.4rem!important}
+  #sheetb .ssg>div{zoom:.8}
+  #sheetb .ssg>div>div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
